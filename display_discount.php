@@ -5,26 +5,35 @@
     <title>Product Discount Calculator</title>
     <link rel="stylesheet" type="text/css" href="main.css" />
 </head>
+
 <body>
     <div id="content">
-        <h1>This page is under construction</h1>
+        <h1>Product Discount Calculator</h1>
+        <?php if (!empty($error_message)) { ?>
+            <p class="error"><?php echo $error_message; ?></p>
+        <?php } // end if ?>
+        <form action="display_discount.php" method="POST">
 
-        <label>Product Description:</label>
-        <span><?php echo $product_description; ?></span><br />
+            <div id="data">
+                <label>Product Description:</label>
+                <input type="text" name="product_description"
+                       value=""/><br />
 
-        <label>List Price:</label>
-        <span><?php echo $list_price_formatted; ?></span><br />
+                <label>List Price:</label>
+                <input type="text" name="list_price"
+                       value=""/><br />
 
-        <label>Standard Discount:</label>
-        <span><?php echo $discount_percent_formatted; ?></span><br />
+                <label>Discount Percent:</label>
+                <input type="text" name="discount_percent"
+                       value=""/>%<br />
+            </div>
 
-        <label>Discount Amount:</label>
-        <span><?php echo $discount_formatted; ?></span><br />
+            <div id="buttons">
+                <label>&nbsp;</label>
+                <input type="submit" value="Calculate Discount" /><br />
+            </div>
 
-        <label>Discount Price:</label>
-        <span><?php echo $discount_price_formatted; ?></span><br />
-
-        <p>&nbsp;</p>
+        </form>
     </div>
 </body>
 </html>
